@@ -1,11 +1,21 @@
 ---
-import Layout from '../layouts/Layout.astro';
-const pageTitle = "Blog ~ haval0 website";
-const allPosts = Object.values(import.meta.glob('./posts/**/*.{md,mdx}', { eager: true }));
+import Layout from "../layouts/Layout.astro";
+import { getSortedPosts } from "../utils/posts";
+
+const posts = getSortedPosts();
 ---
-<Layout pageTitle={pageTitle}>
-	<h1>My Blog Posts</h1>
-	<ul>
-	  {allPosts.map((post: any) => <li><a href={post.url}>{post.frontmatter.title}</a></li>)}
-	</ul>
+
+<Layout pageTitle="Writing" description="Articles and notes by Håvard Alstadheim.">
+  <section>
+    <h1>Writing</h1>
+    <ul class="posts">
+      {posts.map((post) => (
+        <li>
+          <time datetime={post.pubDate}>{post.pubDate}</time>
+          <a href={post.url}>{post.title}</a>
+          {post.description && <p>{post.description}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
 </Layout>

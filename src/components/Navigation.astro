@@ -1,6 +1,20 @@
-<div class="nav-links">
-  <a href="/">Home</a>
-  <a href="/projects/">Projects</a>
-  <a href="/blog/">Blog</a>
-  <a href="/about/">About</a>
-</div>
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: "/", label: "home", match: (p: string) => p === "/" },
+  {
+    href: "/blog/",
+    label: "writing",
+    match: (p: string) => p.startsWith("/blog") || p.startsWith("/posts"),
+  },
+  { href: "/projects/", label: "projects", match: (p: string) => p.startsWith("/projects") },
+];
+---
+
+<nav aria-label="Main">
+  {links.map(({ href, label, match }) => (
+    <a href={href} aria-current={match(path) ? "page" : undefined}>
+      {label}
+    </a>
+  ))}
+</nav>

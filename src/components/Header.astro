@@ -1,29 +1,15 @@
 ---
-import Hamburger from './Hamburger.astro';
-import Navigation from './Navigation.astro';
+import Navigation from "./Navigation.astro";
+import { SITE_NAME } from "../consts";
+
+const initial = SITE_NAME.slice(0, 1);
+const rest = SITE_NAME.slice(1);
 ---
+
 <header>
-  <div id="title-bar">
-    <Hamburger />
-    <h1 id="title">haval0 website</h1>
-  </div>
-  <nav>
-    <Navigation />
-  </nav>
+  <a class="brand" href="/">
+    <span>{initial}</span>
+    {rest}
+  </a>
+  <Navigation />
 </header>
-
-<style>
-  #title {
-    background-color: var(--secondary-bg-color);
-    display: inline;
-    margin-top: 0;
-    padding: 5px;
-    border-radius: 25px;
-  }
-
-  #title-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-</style>

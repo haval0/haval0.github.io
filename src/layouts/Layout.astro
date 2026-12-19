@@ -1,24 +1,60 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/global.css';
-const { pageTitle } = Astro.props;
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_NAME } from "../consts";
+import "../styles/global.css";
+
+interface Props {
+  pageTitle?: string;
+  description?: string;
+  frontmatter?: {
+    title?: string;
+    description?: string;
+    pubDate?: string | Date;
+    tags?: string[];
+  };
+}
+
+const { pageTitle, description, frontmatter } = Astro.props;
+const isPost = Boolean(frontmatter);
+const title = frontmatter?.title
+  ? `${frontmatter.title} — ${SITE_NAME}`
+  : pageTitle
+    ? `${pageTitle} — ${SITE_NAME}`
+    : SITE_NAME;
+const metaDescription = frontmatter?.description ?? description ?? SITE_NAME;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{pageTitle}</title>
-	</head>
-	<body>
-		<Header />
-		<slot />
-		<Footer />
-		<script>
-			import '../scripts/menu.js';
-		</script>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={metaDescription} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content={isPost ? "article" : "website"} />
+    <meta property="og:url" content={canonicalUrl} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header />
+    <main>
+      {isPost ? (
+        <article>
+          <p>
+            <a href="/blog/">&larr; writing</a>
+          </p>
+          <slot />
+        </article>
+      ) : (
+        <slot />
+      )}
+    </main>
+    <Footer />
+  </body>
 </html>

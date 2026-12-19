@@ -11,7 +11,7 @@ tags: ["javascript", "bun", "open source", "security"]
 ---
 # A Permissions System for the Bun JavaScript Runtime
 
-Published on: 2025-05-08
+Published on: 2025-07-31
 
 This spring I developed a permissions system for the Bun JavaScript Runtime. It is similar to what is found in Deno and Node, but more limited in scope because of time constraints. To develop the system, I had to familiarize myself with the large Zig/C++/JS codebase of Bun. The project earned me an A grade in my Language-Based Security course at KTH.
 

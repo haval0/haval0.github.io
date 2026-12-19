@@ -1,10 +1,14 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-
-import mdx from '@astrojs/mdx';
+import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://haval0.github.io',
+  site: "https://havardals.com",
   integrations: [mdx()],
+  markdown: {
+    shikiConfig: {
+      theme: "vesper",
+    },
+  },
 });

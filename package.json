@@ -1,16 +1,22 @@
 {
   "name": "haval0.github.io",
-  "type": "module",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.1",
-    "astro": "^5.12.6",
-    "sharp": "^0.34.1"
-  }
+    "@astrojs/mdx": "^8.2.0",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.83.0"
+  },
+  "packageManager": "pnpm@11.29.1"
 }

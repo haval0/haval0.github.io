@@ -1,18 +1,56 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { EMAIL } from '../consts.ts';
-const pageTitle = "haval0 website";
+import Layout from "../layouts/Layout.astro";
+import { EMAIL, GITHUB_URL, INFINITE_ASCENT_URL, X_URL } from "../consts";
+import { PROJECTS } from "../data/projects";
+import { getSortedPosts } from "../utils/posts";
+
+const posts = getSortedPosts();
 ---
-<Layout pageTitle={pageTitle}>
-	<div class="grid-container">
-		<div>
-			<h2>Welcome!</h2>
-			<p>I am a CS Masters student at KTH in Stockholm. My interests range from web development, to graphics and games, to almost anything else. Check out my <a href="/projects">projects</a> and shoot me an <a href={`mailto:${EMAIL}`}>email</a>.</p>
-		</div>
-		<div>
-			<h2>My Blog</h2>
-			<p>On <a href="/blog">my blog</a> you'll find some articles about what I'm up to. Projects, both big and small.</p>
-			<p>For example, I recently wrote about my bug fix for the layout engine of the Servo browser project.</p>
-		</div>
-	</div>
+
+<Layout description="Programmer interested in AI agents, systems, and graphics. Based in Stockholm, working for infiniteascent.com.">
+  <section>
+    <p>
+      Programmer interested in AI agents, systems, and graphics. Based in Stockholm, working for{" "}
+      <a href={INFINITE_ASCENT_URL}>infiniteascent.com</a>.
+    </p>
+    <p class="muted">
+      <a href={GITHUB_URL}>github.com/haval0</a>
+      {" · "}
+      <a href={X_URL}>x.com/havardals</a>
+      {" · "}
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    <ul class="posts">
+      {posts.map((post) => (
+        <li>
+          <time datetime={post.pubDate}>{post.pubDate}</time>
+          <a href={post.url}>{post.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Selected Work</h2>
+    <table class="work">
+      <tbody>
+        {PROJECTS.map((project) => (
+          <tr>
+            <td>
+              <a href={project.url}>{project.name}</a>
+            </td>
+            <td class="muted">{project.lang}</td>
+            <td class="muted">
+              {project.description}
+              {project.postUrl && <a href={project.postUrl}>{project.postLabel ?? "post"}</a>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
 </Layout>

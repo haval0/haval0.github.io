@@ -1,0 +1,3 @@
+{
+  "ignorePatterns": ["src/pages/posts/**", "pnpm-lock.yaml", "flake.lock"]
+}
