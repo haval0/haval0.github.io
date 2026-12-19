@@ -1,7 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE_NAME } from "../consts";
+import { GITHUB_URL, INFINITE_ASCENT_URL, SITE_NAME, X_URL } from "../consts";
 import "../styles/global.css";
 
 interface Props {
@@ -23,7 +23,38 @@ const title = frontmatter?.title
     ? `${pageTitle} — ${SITE_NAME}`
     : SITE_NAME;
 const metaDescription = frontmatter?.description ?? description ?? SITE_NAME;
+const origin = Astro.site?.toString().replace(/\/$/, "") ?? "https://havardals.com";
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+const personSchema = {
+  "@type": "Person",
+  name: SITE_NAME,
+  url: `${origin}/`,
+  sameAs: [GITHUB_URL, X_URL],
+  jobTitle: "Programmer",
+  worksFor: {
+    "@type": "Organization",
+    name: "Infinite Ascent",
+    url: INFINITE_ASCENT_URL,
+  },
+};
+
+const jsonLd = isPost
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: frontmatter?.title,
+      description: metaDescription,
+      datePublished: frontmatter?.pubDate
+        ? new Date(frontmatter.pubDate).toISOString().slice(0, 10)
+        : undefined,
+      url: canonicalUrl.toString(),
+      author: personSchema,
+    }
+  : {
+      "@context": "https://schema.org",
+      ...personSchema,
+    };
 ---
 
 <!doctype html>
@@ -33,13 +64,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={metaDescription} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content={isPost ? "article" : "website"} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@havardals" />
     <title>{title}</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <Header />

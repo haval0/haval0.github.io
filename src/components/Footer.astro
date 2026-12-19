@@ -5,8 +5,13 @@ import { EMAIL, GITHUB_URL, SITE_DOMAIN, X_URL } from "../consts";
 <footer>
   <span>{SITE_DOMAIN}</span>
   <div>
-    <a href={GITHUB_URL}>github</a>
-    <a href={X_URL}>x</a>
+    <a href={GITHUB_URL} rel="me">
+      github
+    </a>
+    <a href={X_URL} rel="me">
+      x
+    </a>
     <a href={`mailto:${EMAIL}`}>email</a>
+    <a href="/rss.xml">rss</a>
   </div>
 </footer>
